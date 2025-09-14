@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Charada</title>
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .estrelas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: -1;
+    }
+    .estrela {
+      position: absolute;
+      font-size: 20px;
+      color: white;
+      animation: brilhar 2s infinite alternate;
+    }
+    @keyframes brilhar {
+      from { opacity: 0.3; }
+      to { opacity: 1; }
+    }
+    input, button {
+      padding: 10px;
+      margin-top: 15px;
+      font-size: 18px;
+    }
+    #msgErro {
+      color: red;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="estrelas" id="estrelas"></div>
+  <h2>Resolva a charada:</h2>
+  <p>O que o que tem cheiro de maçã, cabelo cor de vinho e é a mulher mais linda que eu já vi?</p>
+  <input type="text" id="resposta" placeholder="Digite sua resposta">
+  <button onclick="verificar()">Enviar</button>
+  <p id="msgErro"></p>
+
+  <script>
+    function verificar() {
+      const resposta = document.getElementById("resposta").value.toLowerCase().trim();
+      const validas = ["micaela", "mais mais", "amor"];
+      if (validas.includes(resposta)) {
+        window.location.href = "pagina2.html";
+      } else {
+        document.getElementById("msgErro").innerText = "Resposta incorreta, tente de novo!";
+      }
+    }
+
+    // gerar estrelas
+    const estrelas = document.getElementById("estrelas");
+    for (let i = 0; i < 100; i++) {
+      const e = document.createElement("div");
+      e.className = "estrela";
+      e.innerText = "✨";
+      e.style.top = Math.random() * 100 + "%";
+      e.style.left = Math.random() * 100 + "%";
+      estrelas.appendChild(e);
+    }
+  </script>
+</body>
+</html>

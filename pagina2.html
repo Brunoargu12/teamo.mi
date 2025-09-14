@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Arraste o coração</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      background: url('fundo1.jpg') no-repeat center center fixed;
+      background-size: cover;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .seta {
+      font-size: 50px;
+      position: absolute;
+      bottom: 120px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      animation: piscar 1s infinite;
+    }
+    @keyframes piscar {
+      0% { opacity: 0; }
+      50% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    .arraste {
+      position: absolute;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-size: 20px;
+    }
+    #foto {
+      width: 100px;
+      cursor: grab;
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    #explosao {
+      display: none;
+      font-size: 40px;
+      color: red;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    #resultado {
+      display: none;
+      color: gold;
+      font-size: 30px;
+      position: absolute;
+      top: 60%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    #coracao {
+      display: none;
+      font-size: 60px;
+      cursor: pointer;
+      color: red;
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+  </style>
+</head>
+<body>
+  <div class="seta">⬆️</div>
+  <div class="arraste">Arraste até o topo</div>
+  <img id="foto" src="foto1.jpg" draggable="true">
+  <div id="explosao">💖💖💖💖💖</div>
+  <div id="resultado">
+    <img src="foto1.jpg" width="150">
+    <img src="foto2.jpg" width="150"><br>
+    <b>TE AMO RAIO DE SOL</b>
+  </div>
+  <div id="coracao">❤️</div>
+
+  <script>
+    const foto = document.getElementById("foto");
+    const explosao = document.getElementById("explosao");
+    const resultado = document.getElementById("resultado");
+    const coracao = document.getElementById("coracao");
+
+    foto.addEventListener("dragend", function(e) {
+      if (e.clientY < 100) {
+        explosao.style.display = "block";
+        setTimeout(() => {
+          explosao.style.display = "none";
+          resultado.style.display = "block";
+          coracao.style.display = "block";
+        }, 1500);
+      }
+    });
+
+    coracao.addEventListener("click", function() {
+      alert("Você foi a melhor coisa que me aconteceu");
+    });
+  </script>
+</body>
+</html>
